@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furbis Design</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #111111;
+      color: #f1ede6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 60px;
+    }
+
+    header {
+      padding: 34px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo img {
+      height: 72px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu {
+      display: flex;
+      gap: 48px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .menu a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 90px 0 110px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .label {
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 12px;
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      font-size: 104px;
+      line-height: 0.95;
+      font-weight: 300;
+      margin-bottom: 42px;
+    }
+
+    .hero-text {
+      color: rgba(255,255,255,0.58);
+      font-size: 20px;
+      line-height: 1.9;
+      max-width: 620px;
+      margin-bottom: 52px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 18px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 12px;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: #f1ede6;
+      color: #111111;
+    }
+
+    .btn-secondary {
+      color: #f1ede6;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      height: 720px;
+      border-radius: 36px;
+      background: #1d1d1c;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.18);
+      font-size: 18px;
+    }
+
+    .features {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 28px;
+    }
+
+    .feature {
+      padding: 34px;
+      background: #181818;
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .feature h3 {
+      font-weight: 400;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+
+    .feature p {
+      color: rgba(255,255,255,0.52);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .projects {
+      padding: 110px 0;
+    }
+
+    .projects-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 60px;
+      gap: 40px;
+    }
+
+    .projects-top h2 {
+      font-size: 68px;
+      line-height: 1;
+      font-weight: 300;
+    }
+
+    .projects-top p {
+      color: rgba(255,255,255,0.45);
+      max-width: 420px;
+      line-height: 1.8;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 30px;
+    }
+
+    .project-card {
+      background: #1a1a19;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 30px;
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-image {
+      aspect-ratio: 4/5;
+      background: #252523;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+    }
+
+    .project-content {
+      padding: 32px;
+    }
+
+    .project-content h3 {
+      font-size: 28px;
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+
+    .project-content p {
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 120px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+
+    footer h2 {
+      font-size: 82px;
+      line-height: 0.95;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    footer p {
+      color: rgba(255,255,255,0.5);
+      max-width: 700px;
+      margin: 0 auto 50px;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .features-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 72px;
+      }
+
+      footer h2,
+      .projects-top h2 {
+        font-size: 54px;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .container {
+        padding: 0 24px;
+      }
+
+      .hero-card {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <img src="logo-furbis.png" alt="Furbis Design">
+    </div>
+
+    <nav class="menu">
+      <a href="#">Проекты</a>
+      <a href="#">Процесс</a>
+      <a href="#">Для дизайнеров</a>
+      <a href="#">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="label">Design & Production Studio</div>
+
+      <h1>
+        Мы создаём<br>
+        сложные предметы<br>
+        мебели
+      </h1>
+
+      <div class="hero-text">
+        Реализуем индивидуальные мебельные решения для современных интерьеров.
+        Работаем на стыке дизайна, технологии и производства — от идеи до финального монтажа.
+      </div>
+
+      <div class="buttons">
+        <a href="#" class="btn btn-primary">Смотреть проекты</a>
+        <a href="#" class="btn btn-secondary">Обсудить проект</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      Фото ключевого проекта
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container features-grid">
+
+    <div class="feature">
+      <h3>Сложные решения</h3>
+      <p>
+        Реализуем нестандартные идеи, сложные узлы и индивидуальные проекты.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>От идеи до реализации</h3>
+      <p>
+        Берём на себя весь цикл: проектирование, производство и монтаж.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>Работа с дизайнерами</h3>
+      <p>
+        Понимаем язык архитектуры и становимся частью команды проекта.
+      </p>
+    </div>
+
+    <div class="feature">
+      <h3>Качество в деталях</h3>
+      <p>
+        Материалы, технологии и внимание к деталям — основа нашей работы.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="projects">
+  <div class="container">
+
+    <div class="projects-top">
+      <div>
+        <div class="label">Портфолио</div>
+
+        <h2>
+          Реализованные<br>
+          проекты
+        </h2>
+      </div>
+
+      <p>
+        Здесь можно добавить ваши реальные проекты и постепенно собрать сильное портфолио студии.
+      </p>
+    </div>
+
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-image">Фото проекта</div>
+
+        <div class="project-content">
+          <h3>Кухня с латунными акцентами</h3>
+
+          <p>
+            Индивидуальная реализация со сложными техническими решениями.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">Фото проекта</div>
+
+        <div class="project-content">
+          <h3>Гардеробная система</h3>
+
+          <p>
+            Нестандартная геометрия и работа под архитектуру пространства.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-image">Фото проекта</div>
+
+        <div class="project-content">
+          <h3>Мебель для интерьера</h3>
+
+          <p>
+            Работа с дизайнером — от идеи и технологии до монтажа.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <h2>
+      Мебель,<br>
+      которая становится<br>
+      частью архитектуры
+    </h2>
+
+    <p>
+      Индивидуальные мебельные решения для частных интерьеров,
+      дизайнеров и архитекторов.
+    </p>
+
+    <a href="#" class="btn btn-primary">Обсудить проект</a>
+  </div>
+</footer>
+
+</body>
+</html>
